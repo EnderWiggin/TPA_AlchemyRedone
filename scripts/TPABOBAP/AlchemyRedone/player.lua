@@ -285,6 +285,15 @@ m.brewPotions = function(name, count, ingredients, isPoison)
         ui.showMessage(core.getGMST(errorCode))
         return true
     end
+    local failed = count - brewed
+    if failed > 0 then
+        player:sendEvent('TPA_AlchemyRedone_PotionsFailed', {
+            count = failed,
+            attempts = count,
+            ingredients = ingredients,
+            isPoison = isPoison,
+        })
+    end
     return false
 end
 
